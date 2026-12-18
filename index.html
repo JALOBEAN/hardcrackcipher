@@ -88,7 +88,8 @@
     }
 
     function runCipher(encode) {
-      let text = document.getElementById('message').value;
+      const rawInput = document.getElementById('message').value;
+      let text = rawInput;
       let logLines = [];
 
       const start = encode ? 1 : 16;
@@ -107,7 +108,20 @@
         logLines.push(`Round ${String(r).padStart(2, '0')}: ${text}`);
       }
 
-      document.getElementById('result').textContent = text;
+      const resultEl = document.getElementById('result');
+      resultEl.innerHTML = '';
+
+      if (encode && rawInput.trim().toUpperCase() === 'JALOBEAN') {
+        const link = document.createElement('a');
+        link.href = 'pineapple.html';
+        link.textContent = text;
+        link.style.color = '#00a854';
+        link.style.textDecoration = 'underline';
+        resultEl.appendChild(link);
+      } else {
+        resultEl.textContent = text;
+      }
+
       document.getElementById('log').textContent = logLines.join('\n');
     }
 
@@ -149,6 +163,10 @@
 
     setInterval(drawBackground, 45);
   </script>
+
+  <div style="position: relative; z-index: 1; text-align: center; margin-top: 20px;">
+    <a href="pineapple.html" style="font-size: 12px; color: #888; text-decoration: none;">🍍</a>
+  </div>
 
 </body>
 </html>
